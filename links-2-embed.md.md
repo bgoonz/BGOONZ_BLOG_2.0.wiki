@@ -1,0 +1,1 @@
+- [Dev Journal](https://dev-journal42.netlify.app/)
