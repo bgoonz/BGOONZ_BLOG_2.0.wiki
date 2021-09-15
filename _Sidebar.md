@@ -1,6 +1,9 @@
 # <span style="align-self:center;margin:auto; font-family:Papyrus; font-size:2em;">Sitemap:</span>
 
 ---
+# Wiki Navigation
+
+
 -   [Home](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki)
 
 -   [contentauthoring.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/contentauthoring.md)
