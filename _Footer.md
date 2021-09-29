@@ -19,3 +19,5 @@
 -   [random.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/random.md)
 -   [stable points.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/stable-points.md)
 -   [validation report.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/validation-report.md)
+
+- [Google Analytics Report](https://datastudio.google.com/reporting/d0496ad8-b6be-469d-9708-3ec88b05e2b4)
