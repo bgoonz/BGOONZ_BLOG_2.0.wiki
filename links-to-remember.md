@@ -13,5 +13,6 @@
 - [stable stackbit](https://github.com/bgoonz/BGOONZ_BLOG_2.0/commit/69a617bbce1113e65390d90e0085be422e7f23e1)
 - [repl.it for questions](https://comments-3.bgoonz.repl.co/)
 - [rotate pages](https://random-static-html-deploys.netlify.app/rotate.html)
+![validation-screenshot](https://i.imgur.com/Gnel8uY.png)
 
 <iframe src="https://trinket.io/embed/python/40e4c71864" width="100%" height="600" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
