@@ -2,3 +2,6 @@
 
 
 - [Stable September 11](https://github.com/side-projects-42/BGOONZ_BLOG_2.0)
+
+
+- [October Stable](https://github.com/Web-Dev-Collaborative/october-stable)
