@@ -1,4 +1,8 @@
 - [Dev Journal](https://dev-journal42.netlify.app/)
+
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="bd145ba3-0f09-42fc-8d1f-a3bc4e0a46b4" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+
+
  https://determined-dijkstra-ee7390.netlify.app/
 https://links4242.netlify.app/ 
 https://markdown-templates-42.netlify.app/    
