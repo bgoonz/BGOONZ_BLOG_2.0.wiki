@@ -5,3 +5,6 @@
 
 
 - [October Stable](https://github.com/Web-Dev-Collaborative/october-stable)
+
+
+- [November 2021 stable](https://github.com/bgoonz/BGOONZ_BLOG_2.0/commit/9ae5da5813cc9b48d2a57c84cd32cf4309078524)
