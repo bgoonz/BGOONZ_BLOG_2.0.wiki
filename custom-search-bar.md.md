@@ -1,4 +1,81 @@
 
+# How to add custom google search bar inside your web-page? - GeeksforGeeks
+
+> ## Excerpt
+> A Computer Science portal for geeks. It contains well written, well thought and well explained computer science and programming articles, quizzes and practice/competitive programming/company interview Questions.
+
+---
+A search bar is necessary for a good website. Creating your own search engine from scratch might be a difficult task but this task can be skipped with the help of Google. Google has created a website to create a custom search bar, to create your own check the below link.
+
+-   https://programmablesearchengine.google.com/about/
+    
+    .
+    
+
+**Creating a Custom Search Bar:** On this website, anyone can easily program their search bar by just selecting the sites you want to be searched for. Follow the steps explained below.
+
+**Note:** You can modify your setting about searching sites, searching images, safe search from control panel and you can also set to show advertisement while searching through your search bar.
+
+**Embedding the Search Bar on a Webpage:** After getting your code you can simply paste it inside your web page to see the working search bar.
+
+-   **Example:** You can see that the output screen has a search bar with an option to search which shows the result from the sites or domain you have selected while creating this search bar. Moreover, this search option will automatically change as you change the sites from the control panel. Currently, the search results are been shown in the default manner. Apart from that, you can manipulate the result displaying manner and much more as directed on the below links
+    
+    https://developers.google.com/custom-search/docs/element
+    
+    .  
+    
+    -   HTML
+    
+    ## HTML
+    
+    `<!DOCTYPE html>`
+    
+    `<``html``>`
+    
+     `<``head``>`
+    
+     `<``title``>Custom Search-Bar</``title``>`
+    
+     `<``style``>`
+    
+     `body {`
+    
+     `background-image: linear-gradient(to left, white, green);`
+    
+     `color: lawngreen;`
+    
+     `}`
+    
+     `</``style``>`
+    
+     `</``head``>`
+    
+     `<``body``>`
+    
+     `<``h1` `style``=``"text-align: center;"``>GeeksforGeeks</``h1``>`
+    
+     `<``script` `async` `src``=`
+    
+     `</``script``>`
+    
+     `<``div` `class``=``"gcse-search"``></``div``>`
+    
+     `</``body``>`
+    
+    `</``html``>`
+    
+-   **Output:** ![](https://media.geeksforgeeks.org/wp-content/uploads/20200515125003/Screencast-2020-05-15-124903.gif)
+
+
+
+
+
+---
+---
+
+
+
+
 # Implementing search box  |  Programmable Search Engine
 
 > ## Excerpt
