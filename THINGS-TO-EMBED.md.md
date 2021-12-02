@@ -25,3 +25,4 @@ https://bgoonz.blogspot.com/
 [BobbyG](https://futuristic-rosemary-d4acc.netlify.app/)
 https://iframeshowcase.netlify.app/
 https://react-calculator2.vercel.app/
+https://replit.com/@bgoonz/bgoonzblog-things-2-remember#index.html
