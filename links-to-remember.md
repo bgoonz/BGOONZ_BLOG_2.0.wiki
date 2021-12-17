@@ -16,6 +16,8 @@
 - [rotate pages](https://random-static-html-deploys.netlify.app/rotate.html)
 - [More widgets](https://webdevhub-1.disqus.com/)
 ![validation-screenshot](https://i.imgur.com/Gnel8uY.png)
+<script async src="//jsfiddle.net/bgoonz/xdo0ygf2/embed/result/"></script>
+
 - [web archive feed](https://archive.org/services/collection-rss.php?collection=books&query=%28%28openlibrary_edition%3A%2A%20OR%20sponsor%3AGoogle%20OR%20collection%3Adigitallibraryindia%29%20AND%20mediatype%3Atexts%20AND%20-repub_state%3A%28%27-2%27%20OR%20%27-1%27%20OR%200%20OR%2010%20OR%2011%20OR%2012%20OR%2013%20OR%2018%29%29%20AND%20-mediatype%3Acollection)
 - [Blog starter](https://github.com/Portfolio-Projects42/BLOG2.oStarter)
 
