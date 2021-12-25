@@ -454,3 +454,488 @@ As the capabilities of computers increase, it becomes possible to index a very l
 Of course a distributed systems like G_l_oss \[[Gravano 94](http://infolab.stanford.edu/~backrub/google.html#ref)\] or [Harvest](http://harvest.transarc.com/) will often be the most efficient and elegant technical solution for indexing, but it seems difficult to convince the world to use these systems because of the high administration costs of setting up large numbers of installations. Of course, it is quite likely that reducing the administration cost drastically is possible. If that happens, and everyone starts running a distributed indexing system, searching would certainly improve drastically.
 
 Because humans can only type or speak a finite amount, and as computers continue improving, text indexing will scale even better than it does now. Of course there could be an infinite amount of machine generated content, but just indexing huge amounts of human generated content seems tremendously useful. So we are optimistic that our centralized web search engine architecture will improve in its ability to cover the pertinent text information over time and that there is a bright future for search.
+
+
+
+
+As we'll see, the trick is to ask the web itself to rank the importance of pages...
+
+Imagine a library containing 25 billion documents but with no centralized organization and no librarians. In addition, anyone may add a document at any time without telling anyone. You may feel sure that one of the documents contained in the collection has a piece of information that is vitally important to you, and, being impatient like most of us, you'd like to find it in a matter of seconds. How would you go about doing it?
+
+Posed in this way, the problem seems impossible. Yet this description is not too different from the World Wide Web, a huge, highly-disorganized collection of documents in many different formats. Of course, we're all familiar with search engines (perhaps you found this article using one) so we know that there is a solution. This article will describe Google's PageRank algorithm and how it returns pages from the web's collection of 25 billion documents that match search criteria so well that "google" has become a widely used verb.
+
+Most search engines, including Google, continually run an army of computer programs that retrieve pages from the web, index the words in each document, and store this information in an efficient format. Each time a user asks for a web search using a search phrase, such as "search engine," the search engine determines all the pages on the web that contains the words in the search phrase. (Perhaps additional information such as the distance between the words "search" and "engine" will be noted as well.) Here is the problem: Google now claims to index 25 billion pages. Roughly 95% of the text in web pages is composed from a mere 10,000 words. This means that, for most searches, there will be a huge number of pages containing the words in the search phrase. What is needed is a means of ranking the importance of the pages that fit the search criteria so that the pages can be sorted with the most important pages at the top of the list.
+
+One way to determine the importance of pages is to use a human-generated ranking. For instance, you may have seen pages that consist mainly of a large number of links to other resources in a particular area of interest. Assuming the person maintaining this page is reliable, the pages referenced are likely to be useful. Of course, the list may quickly fall out of date, and the person maintaining the list may miss some important pages, either unintentionally or as a result of an unstated bias.
+
+Google's PageRank algorithm assesses the importance of web pages without human evaluation of the content. In fact, Google feels that the value of its service is largely in its ability to provide unbiased results to search queries; Google claims, "the heart of our software is PageRank." As we'll see, the trick is to ask the web itself to rank the importance of pages.
+
+### How to tell who's important
+
+If you've ever created a web page, you've probably included links to other pages that contain valuable, reliable information. By doing so, you are affirming the importance of the pages you link to. Google's PageRank algorithm stages a monthly popularity contest among all pages on the web to decide which pages are most important. The fundamental idea put forth by PageRank's creators, Sergey Brin and Lawrence Page, is this: the importance of a page is judged by the number of pages linking to it as well as their importance.
+
+We will assign to each web page _P_ a measure of its importance _I(P)_, called the page's PageRank. At various sites, you may find an [approximation of a page's PageRank.](http://www.checkpagerank.com/) (For instance, the home page of The American Mathematical Society currently has a PageRank of 8 on a scale of 10. Can you find any pages with a PageRank of 10?) This reported value is only an approximation since Google declines to publish actual PageRanks in an effort to frustrate those would manipulate the rankings.
+
+Here's how the PageRank is determined. Suppose that page _Pj_ has _lj_ links. If one of those links is to page _Pi_, then _Pj_ will pass on 1/_lj_ of its importance to _Pi_. The importance ranking of _Pi_ is then the sum of all the contributions made by pages linking to it. That is, if we denote the set of pages linking to _Pi_ by _Bi_, then
+
+![\[  I(P_i)=\sum_{P_j\in B_i} \frac{I(P_j)}{l_j}  \] ](https://www.ams.org/featurecolumn/images/december2006/index_1.gif)
+
+This may remind you of the chicken and the egg: to determine the importance of a page, we first need to know the importance of all the pages linking to it. However, we may recast the problem into one that is more mathematically familiar.
+
+Let's first create a matrix, called the hyperlink matrix, ![$ {\bf H}=[H_{ij}] $ ](https://www.ams.org/featurecolumn/images/december2006/index_2.gif) in which the entry in the _ith_ row and _jth_ column is
+
+![\[  H_{ij}=\left\{\begin{array}{ll}1/l_{j} &  \hbox{if } P_j\in B_i \\ 0 & \hbox{otherwise} \end{array}\right.  \] ](https://www.ams.org/featurecolumn/images/december2006/index_3.gif)
+
+Notice that **H** has some special properties. First, its entries are all nonnegative. Also, the sum of the entries in a column is one unless the page corresponding to that column has no links. Matrices in which all the entries are nonnegative and the sum of the entries in every column is one are called _stochastic_; they will play an important role in our story.
+
+We will also form a vector ![$ I=[I(P_i)] $ ](https://www.ams.org/featurecolumn/images/december2006/index_4.gif) whose components are PageRanks--that is, the importance rankings--of all the pages. The condition above defining the PageRank may be expressed as
+
+![\[  I = {\bf H}I  \] ](https://www.ams.org/featurecolumn/images/december2006/index_5.gif)
+
+In other words, the vector _I_ is an eigenvector of the matrix **H** with eigenvalue 1. We also call this a _stationary vector_ of **H**.
+
+Let's look at an example. Shown below is a representation of a small collection (eight) of web pages with links represented by arrows.
+
+![](https://www.ams.org/featurecolumn/images/december2006/goodnet.jpg)
+
+The corresponding matrix is
+
+![](https://www.ams.org/featurecolumn/images/december2006/matrix.0.gif)
+
+with stationary vector
+
+![](https://www.ams.org/featurecolumn/images/december2006/eigenvector.0.gif)
+
+This shows that page 8 wins the popularity contest. Here is the same figure with the web pages shaded in such a way that the pages with higher PageRanks are lighter.
+
+![](https://www.ams.org/featurecolumn/images/december2006/goodnet.shaded.jpg)
+
+### Computing _I_
+
+There are many ways to find the eigenvectors of a square matrix. However, we are in for a special challenge since the matrix **H** is a square matrix with one column for each web page indexed by Google. This means that **H** has about _n =_ 25 billion columns and rows. However, most of the entries in **H** are zero; in fact, studies show that web pages have an average of about 10 links, meaning that, on average, all but 10 entries in every column are zero. We will choose a method known as the _power method_ for finding the stationary vector _I_ of the matrix **H**.
+
+How does the power method work? We begin by choosing a vector _I 0_ as a candidate for _I_ and then producing a sequence of vectors _I k_ by
+
+![\[  I^{k+1}={\bf H}I^k  \] ](https://www.ams.org/featurecolumn/images/december2006/index_6.gif)
+
+The method is founded on the following general principle that we will soon investigate.
+
+_**General principle:** The sequence _I k_ will converge to the stationary vector _I_._
+
+We will illustrate with the example above.
+
+_I 0_
+
+_I 1_
+
+_I 2_
+
+_I 3_
+
+_I 4_
+
+...
+
+_I 60_
+
+_I 61_
+
+1
+
+0
+
+0
+
+0
+
+0.0278
+
+...
+
+0.06
+
+0.06
+
+0
+
+0.5
+
+0.25
+
+0.1667
+
+0.0833
+
+...
+
+0.0675
+
+0.0675
+
+0
+
+0.5
+
+0
+
+0
+
+0
+
+...
+
+0.03
+
+0.03
+
+0
+
+0
+
+0.5
+
+0.25
+
+0.1667
+
+...
+
+0.0675
+
+0.0675
+
+0
+
+0
+
+0.25
+
+0.1667
+
+0.1111
+
+...
+
+0.0975
+
+0.0975
+
+0
+
+0
+
+0
+
+0.25
+
+0.1806
+
+...
+
+0.2025
+
+0.2025
+
+0
+
+0
+
+0
+
+0.0833
+
+0.0972
+
+...
+
+0.18
+
+0.18
+
+0
+
+0
+
+0
+
+0.0833
+
+0.3333
+
+...
+
+0.295
+
+0.295
+
+It is natural to ask what these numbers mean. Of course, there can be no absolute measure of a page's importance, only relative measures for comparing the importance of two pages through statements such as "Page A is twice as important as Page B." For this reason, we may multiply all the importance rankings by some fixed quantity without affecting the information they tell us. In this way, we will always assume, for reasons to be explained shortly, that the sum of all the popularities is one.
+
+### Three important questions
+
+Three questions naturally come to mind:
+
+-   Does the sequence _I k_ always converge?
+-   Is the vector to which it converges independent of the initial vector _I 0_?
+-   Do the importance rankings contain the information that we want?
+
+Given the current method, the answer to all three questions is "No!" However, we'll see how to modify our method so that we can answer "yes" to all three.
+
+Let's first look at a very simple example. Consider the following small web consisting of two web pages, one of which links to the other:
+
+![](https://www.ams.org/featurecolumn/images/december2006/dangling.jpg)
+
+with matrix
+
+![](https://www.ams.org/featurecolumn/images/december2006/matrix.3.gif)
+
+Here is one way in which our algorithm could proceed:
+
+_I 0_
+
+_I 1_
+
+_I 2_
+
+_I 3\=_I__
+
+1
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+In this case, the importance rating of both pages is zero, which tells us nothing about the relative importance of these pages. The problem is that _P2_ has no links. Consequently, it takes some of the importance from page _P1_ in each iterative step but does not pass it on to any other page. This has the effect of draining all the importance from the web. Pages with no links are called _dangling nodes_, and there are, of course, many of them in the real web we want to study. We'll see how to deal with them in a minute, but first let's consider a new way of thinking about the matrix **H** and stationary vector _I_.
+
+### A probabilitistic interpretation of **H**
+
+Imagine that we surf the web at random; that is, when we find ourselves on a web page, we randomly follow one of its links to another page after one second. For instance, if we are on page _Pj_ with _lj_ links, one of which takes us to page _Pi_, the probability that we next end up on _Pi_ page is then ![$ 1/l_j $ ](https://www.ams.org/featurecolumn/images/december2006/index_7.gif) .
+
+As we surf randomly, we will denote by ![$ T_j $ ](https://www.ams.org/featurecolumn/images/december2006/index_8.gif) the fraction of time that we spend on page _Pj_. Then the fraction of the time that we end up on page _Pi_ page coming from _Pj_ is ![$ T_j/l_j $ ](https://www.ams.org/featurecolumn/images/december2006/index_9.gif) . If we end up on _Pi_, we must have come from a page linking to it. This means that
+
+![\[  T_i = \sum_{P_j\in B_i} T_j/l_j  \] ](https://www.ams.org/featurecolumn/images/december2006/index_10.gif)
+
+where the sum is over all the pages _Pj_ linking to _Pi_. Notice that this is the same equation defining the PageRank rankings and so ![$  I(P_i) = T_i $ ](https://www.ams.org/featurecolumn/images/december2006/index_11.gif) . This allows us to interpret a web page's PageRank as the fraction of time that a random surfer spends on that web page. This may make sense if you have ever surfed around for information about a topic you were unfamiliar with: if you follow links for a while, you find yourself coming back to some pages more often than others. Just as "All roads lead to Rome," these are typically more important pages.
+
+Notice that, given this interpretation, it is natural to require that the sum of the entries in the PageRank vector _I_ be one.
+
+Of course, there is a complication in this description: If we surf randomly, at some point we will surely get stuck at a dangling node, a page with no links. To keep going, we will choose the next page at random; that is, we pretend that a dangling node has a link to every other page. This has the effect of modifying the hyperlink matrix **H** by replacing the column of zeroes corresponding to a dangling node with a column in which each entry is 1/_n_. We call this new matrix **S**.
+
+In our previous example, we now have
+
+![](https://www.ams.org/featurecolumn/images/december2006/dangling.jpg)
+
+with matrix
+
+![](https://www.ams.org/featurecolumn/images/december2006/matrix.4.gif)
+
+and eigenvector
+
+![](https://www.ams.org/featurecolumn/images/december2006/eigenvector.4.gif)
+
+In other words, page _P2_ has twice the importance of page _P1_, which may feel about right to you.
+
+The matrix **S** has the pleasant property that the entries are nonnegative and the sum of the entries in each column is one. In other words, it is stochastic. Stochastic matrices have several properties that will prove useful to us. For instance, stochastic matrices always have stationary vectors.
+
+For later purposes, we will note that **S** is obtained from **H** in a simple way. If **A** is the matrix whose entries are all zero except for the columns corresponding to dangling nodes, in which each entry is 1/_n_, then **S** = **H** + **A**.
+
+### How does the power method work?
+
+In general, the power method is a technique for finding an eigenvector of a square matrix corresponding to the eigenvalue with the largest magnitude. In our case, we are looking for an eigenvector of **S** corresponding to the eigenvalue 1. Under the best of circumstances, to be described soon, the other eigenvalues of **S** will have a magnitude smaller than one; that is, ![$ |\lambda| < 1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_12.gif) if ![$ \lambda $ ](https://www.ams.org/featurecolumn/images/december2006/index_13.gif) is an eigenvalue of **S** other than 1.
+
+We will assume that the eigenvalues of **S** are ![$ \lambda_j $ ](https://www.ams.org/featurecolumn/images/december2006/index_14.gif) and that
+
+![\[  1 = \lambda_1 > |\lambda_2| \geq |\lambda_3| \geq \ldots \geq |\lambda_n|   \] ](https://www.ams.org/featurecolumn/images/december2006/index_15.gif)
+
+We will also assume that there is a basis _vj_ of eigenvectors for **S** with corresponding eigenvalues ![$ \lambda_j $ ](https://www.ams.org/featurecolumn/images/december2006/index_16.gif) . This assumption is not necessarily true, but with it we may more easily illustrate how the power method works. We may write our initial vector _I 0_ as
+
+![\[  I^0 = c_1v_1+c_2v_2 + \ldots + c_nv_n  \] ](https://www.ams.org/featurecolumn/images/december2006/index_17.gif)
+
+Then
+
+![ \begin{eqnarray*} I^1={\bf S}I^0 &=&c_1v_1+c_2\lambda_2v_2 + \ldots + c_n\lambda_nv_n \\ I^2={\bf S}I^1 &=&c_1v_1+c_2\lambda_2^2v_2 + \ldots + c_n\lambda_n^2v_n \\ \vdots & & \vdots \\ I^{k}={\bf S}I^{k-1} &=&c_1v_1+c_2\lambda_2^kv_2 + \ldots + c_n\lambda_n^kv_n \\ \end{eqnarray*}  ](https://www.ams.org/featurecolumn/images/december2006/index_18.gif)
+
+Since the eigenvalues ![$ \lambda_j $ ](https://www.ams.org/featurecolumn/images/december2006/index_19.gif) with ![$ j\geq2 $ ](https://www.ams.org/featurecolumn/images/december2006/index_20.gif) have magnitude smaller than one, it follows that ![$ \lambda_j^k\to0 $ ](https://www.ams.org/featurecolumn/images/december2006/index_21.gif) if ![$ j\geq2 $ ](https://www.ams.org/featurecolumn/images/december2006/index_22.gif) and therefore ![$ I^k\to I=c_1v_1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_23.gif) , an eigenvector corresponding to the eigenvalue 1.
+
+It is important to note here that the rate at which ![$ I^k\to I $ ](https://www.ams.org/featurecolumn/images/december2006/index_24.gif) is determined by ![$ |\lambda_2| $ ](https://www.ams.org/featurecolumn/images/december2006/index_25.gif) . When ![$ |\lambda_2| $ ](https://www.ams.org/featurecolumn/images/december2006/index_26.gif) is relatively close to 0, then ![$ \lambda_2^k\to0 $ ](https://www.ams.org/featurecolumn/images/december2006/index_27.gif) relatively quickly. For instance, consider the matrix
+
+![\[  {\bf S} = \left[\begin{array}{cc}0.65 & 0.35 \\ 0.35 & 0.65 \end{array}\right].   \] ](https://www.ams.org/featurecolumn/images/december2006/index_28.gif)
+
+The eigenvalues of this matrix are ![$ \lambda_1=1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_29.gif) and ![$ \lambda_2=0.3 $ ](https://www.ams.org/featurecolumn/images/december2006/index_30.gif) . In the figure below, we see the vectors _I k_, shown in red, converging to the stationary vector _I_ shown in green.
+
+![](https://www.ams.org/featurecolumn/images/december2006/power.1.jpg)
+
+Now consider the matrix
+
+![\[  {\bf S} = \left[\begin{array}{cc}0.85 & 0.15 \\ 0.15 & 0.85 \end{array}\right].   \] ](https://www.ams.org/featurecolumn/images/december2006/index_31.gif)
+
+Here the eigenvalues are ![$ \lambda_1=1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_32.gif) and ![$ \lambda_2=0.7 $ ](https://www.ams.org/featurecolumn/images/december2006/index_33.gif) . Notice how the vectors _I k_ converge more slowly to the stationary vector _I_ in this example in which the second eigenvalue has a larger magnitude.
+
+![](https://www.ams.org/featurecolumn/images/december2006/power.0.jpg)
+
+### When things go wrong
+
+In our discussion above, we assumed that the matrix **S** had the property that ![$ \lambda_1=1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_34.gif) and ![$  |\lambda_2|<1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_35.gif) . This does not always happen, however, for the matrices **S** that we might find.
+
+Suppose that our web looks like this:
+
+![](https://www.ams.org/featurecolumn/images/december2006/cyclic.jpg)
+
+In this case, the matrix **S** is
+
+![](https://www.ams.org/featurecolumn/images/december2006/matrix.1.gif)
+
+Then we see
+
+_I 0_
+
+_I 1_
+
+_I 2_
+
+_I 3_
+
+_I 4_
+
+_I 5_
+
+1
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+In this case, the sequence of vectors _I k_ fails to converge. Why is this? The second eigenvalue of the matrix **S** satisfies ![$ |\lambda_2|=1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_36.gif) and so the argument we gave to justify the power method no longer holds.
+
+To guarantee that ![$ |\lambda_2|<1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_37.gif) , we need the matrix **S** to be _primitive_. This means that, for some _m_, **S**_m_ has all positive entries. In other words, if we are given two pages, it is possible to get from the first page to the second after following _m_ links. Clearly, our most recent example does not satisfy this property. In a moment, we will see how to modify our matrix **S** to obtain a primitive, stochastic matrix, which therefore satisfies ![$ |\lambda_2|<1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_38.gif) .
+
+Here's another example showing how our method can fail. Consider the web shown below.
+
+![](https://www.ams.org/featurecolumn/images/december2006/reducible.jpg)
+
+In this case, the matrix **S** is
+
+![](https://www.ams.org/featurecolumn/images/december2006/matrix.2.gif)
+
+with stationary vector
+
+![](https://www.ams.org/featurecolumn/images/december2006/eigenvector.2.gif)
+
+Notice that the PageRanks assigned to the first four web pages are zero. However, this doesn't feel right: each of these pages has links coming to them from other pages. Clearly, somebody likes these pages! Generally speaking, we want the importance rankings of all pages to be positive. The problem with this example is that it contains a smaller web within it, shown in the blue box below.
+
+![](https://www.ams.org/featurecolumn/images/december2006/reduciblewithbox.2.jpg)
+
+Links come into this box, but none go out. Just as in the example of the dangling node we discussed above, these pages form an "importance sink" that drains the importance out of the other four pages. This happens when the matrix **S** is _reducible_; that is, **S** can be written in block form as
+
+![\[  S=\left[\begin{array}{cc} * & 0 \\ * & * \end{array}\right].  \] ](https://www.ams.org/featurecolumn/images/december2006/index_39.gif)
+
+Indeed, if the matrix **S** is irreducible, we can guarantee that there is a stationary vector with all positive entries.
+
+A web is called _strongly connected_ if, given any two pages, there is a way to follow links from the first page to the second. Clearly, our most recent example is not strongly connected. However, strongly connected webs provide irreducible matrices **S**.
+
+To summarize, the matrix **S** is stochastic, which implies that it has a stationary vector. However, we need **S** to also be (a) primitive so that ![$ |\lambda_2|<1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_40.gif) and (b) irreducible so that the stationary vector has all positive entries.
+
+### A final modification
+
+To find a new matrix that is both primitive and irreducible, we will modify the way our random surfer moves through the web. As it stands now, the movement of our random surfer is determined by **S**: either he will follow one of the links on his current page or, if at a page with no links, randomly choose any other page to move to. To make our modification, we will first choose a parameter ![$\alpha$ ](https://www.ams.org/featurecolumn/images/december2006/xx.gif) between 0 and 1. Now suppose that our random surfer moves in a slightly different way. With probability ![$\alpha$ ](https://www.ams.org/featurecolumn/images/december2006/xx.gif) , he is guided by **S**. With probability ![$ 1-\alpha $ ](https://www.ams.org/featurecolumn/images/december2006/index_42.gif) , he chooses the next page at random.
+
+If we denote by **1** the ![$ n\times n $ ](https://www.ams.org/featurecolumn/images/december2006/index_43.gif) matrix whose entries are all one, we obtain the _Google matrix_:
+
+![\[  {\bf G}=\alpha{\bf S}+ (1-\alpha)\frac{1}{n}{\bf 1}  \] ](https://www.ams.org/featurecolumn/images/december2006/index_44.gif)
+
+Notice now that **G** is stochastic as it is a combination of stochastic matrices. Furthermore, all the entries of **G** are positive, which implies that **G** is both primitive and irreducible. Therefore, **G** has a unique stationary vector _I_ that may be found using the power method.
+
+The role of the parameter ![$\alpha$ ](https://www.ams.org/featurecolumn/images/december2006/xx.gif) is an important one. Notice that if ![$ \alpha=1 $ ](https://www.ams.org/featurecolumn/images/december2006/index_45.gif) , then **G** = **S**. This means that we are working with the original hyperlink structure of the web. However, if ![$ \alpha=0 $ ](https://www.ams.org/featurecolumn/images/december2006/index_46.gif) , then ![$ {\bf G}=1/n{\bf 1} $ ](https://www.ams.org/featurecolumn/images/december2006/index_47.gif) . In other words, the web we are considering has a link between any two pages and we have lost the original hyperlink structure of the web. Clearly, we would like to take ![$\alpha$ ](https://www.ams.org/featurecolumn/images/december2006/xx.gif) close to 1 so that we hyperlink structure of the web is weighted heavily into the computation.
+
+However, there is another consideration. Remember that the rate of convergence of the power method is governed by the magnitude of the second eigenvalue ![$ |\lambda_2| $ ](https://www.ams.org/featurecolumn/images/december2006/index_48.gif) . For the Google matrix, it has been proven that the magnitude of the second eigenvalue ![$ |\lambda_2|=\alpha $ ](https://www.ams.org/featurecolumn/images/december2006/index_49.gif) . This means that when ![$\alpha$ ](https://www.ams.org/featurecolumn/images/december2006/xx.gif) is close to 1 the convergence of the power method will be very slow. As a compromise between these two competing interests, Serbey Brin and Larry Page, the creators of PageRank, chose ![$ \alpha=0.85 $ ](https://www.ams.org/featurecolumn/images/december2006/index_50.gif) .
+
+### Computing _I_
+
+What we've described so far looks like a good theory, but remember that we need to apply it to ![$ n\times n $ ](https://www.ams.org/featurecolumn/images/december2006/index_51.gif) matrices where _n_ is about 25 billion! In fact, the power method is especially well-suited to this situation.
+
+Remember that the stochastic matrix **S** may be written as
+
+![\[  {\bf S}={\bf H} + {\bf A}  \] ](https://www.ams.org/featurecolumn/images/december2006/index_52.gif)
+
+and therefore the Google matrix has the form
+
+![\[  {\bf G}=\alpha{\bf H} + \alpha{\bf A} + \frac{1-\alpha}{n}{\bf 1}  \] ](https://www.ams.org/featurecolumn/images/december2006/index_53.gif)
+
+Therefore,
+
+![\[  {\bf G}I^k=\alpha{\bf H}I^k + \alpha{\bf A}I^k + \frac{1-\alpha}{n}{\bf 1}I^k  \] ](https://www.ams.org/featurecolumn/images/december2006/index_54.gif)
+
+Now recall that most of the entries in **H** are zero; on average, only ten entries per column are nonzero. Therefore, evaluating **H**_I k_ requires only ten nonzero terms for each entry in the resulting vector. Also, the rows of **A** are all identical as are the rows of **1**. Therefore, evaluating **A**_I k_ and **1**_I k_ amounts to adding the current importance rankings of the dangling nodes or of all web pages. This only needs to be done once.
+
+With the value of ![$\alpha$ ](https://www.ams.org/featurecolumn/images/december2006/xx.gif) chosen to be near 0.85, Brin and Page report that 50 - 100 iterations are required to obtain a sufficiently good approximation to _I_. The calculation is reported to take a few days to complete.
+
+Of course, the web is continually changing. First, the content of web pages, especially for news organizations, may change frequently. In addition, the underlying hyperlink structure of the web changes as pages are added or removed and links are added or removed. It is rumored that Google recomputes the PageRank vector _I_ roughly every month. Since the PageRank of pages can be observed to fluctuate considerably during this time, it is known to some as the Google Dance. (In 2002, Google held a [Google Dance!](https://www.google.com/googledance2002/))
+
+### Summary
+
+Brin and Page introduced Google in 1998, a time when the pace at which the web was growing began to outstrip the ability of current search engines to yield useable results. At that time, most search engines had been developed by businesses who were not interested in publishing the details of how their products worked. In developing Google, Brin and Page wanted to "push more development and understanding into the academic realm." That is, they hoped, first of all, to improve the design of search engines by moving it into a more open, academic environment. In addition, they felt that the usage statistics for their search engine would provide an interesting data set for research. It appears that the federal government, which recently tried to gain some of Google's statistics, feels the same way.
+
+There are other algorithms that use the hyperlink structure of the web to rank the importance of web pages. One notable example is the HITS algorithm, produced by Jon Kleinberg, which forms the basis of the [Teoma search engine.](http://www.ask.com/) In fact, it is interesting to compare the results of searches sent to different search engines as a way to understand why some complain of a Googleopoly.
