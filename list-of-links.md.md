@@ -1,3 +1,4 @@
+```
 https://bgoonz-blog.netlify.app/
 https://bgoonz-blog.netlify.app/blog
 https://bgoonz-blog.netlify.app/docs
@@ -203,3 +204,4 @@ https://bgoonz-blog.netlify.app/docs/tools/dev-utilities
 https://bgoonz-blog.netlify.app/docs/tools/embed-showcase
 https://bgoonz-blog.netlify.app/docs/tools/markdown-html
 https://bgoonz-blog.netlify.app/docs/tutorials/enviorment-setup
+```
