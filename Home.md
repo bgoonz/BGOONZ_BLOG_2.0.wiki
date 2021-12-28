@@ -4,7 +4,7 @@
 
 <div align="center">
 
-![codehealth](https://github.com/bgoonz/BGOONZ_BLOG_2.0/raw/master/static/images/codehealth.JPG)
+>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
 
 ##### [WEBSITE](https://bgoonz-blog.netlify.app/) ~~~ [Vercel Backup](https://bgoonz-blog-2-0-iuovoktmh-bgoonz.vercel.app/) ~~~ [Digital Ocean Backup](https://bgoonz-blog-2-0-gfvz5.ondigitalocean.app/) ~~~ [Gatsby Cloud Deploy](https://bgoonzblog20master.gatsbyjs.io/)
 
