@@ -15,6 +15,9 @@
 
 - [Late December](https://github.com/bgoonz/BGOONZ_BLOG_2.0/commit/848a8505eece492bfd9856eb63bd4acbee8bced6)
 
+
+
+- [Late Febuary](https://deploy-preview-1697--bgoonz-blog.netlify.app/)
 - [Late January](https://github.com/bgoonz/BGOONZ_BLOG_2.0/pull/1447)
 
 
