@@ -29,7 +29,6 @@
 - [random.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/random.md)
 - [ref type](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/ref-type)
 - [SEO.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/SEO.md)
-- [stable points.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/stable-points.md)
 - [tech used.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/tech-used.md)
 - [Technologies Used.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/Technologies-Used.md)
 - [THINGS TO EMBED.md](https://github.com/bgoonz/BGOONZ_BLOG_2.0/wiki/THINGS-TO-EMBED.md)
