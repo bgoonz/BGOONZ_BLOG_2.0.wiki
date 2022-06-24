@@ -38,3 +38,9 @@ https://6272b75c7b3c4c0009cacd01--bgoonz-blog.netlify.app/
 
 
 - [Syntax hilighting working most recent](https://github.com/bgoonz/BGOONZ_BLOG_2.0/tree/db4d36067c1483c079389f1bd0e456c473c56710)
+
+
+
+- [FINALLY FIXED](https://62b5863dd06870000889c5cf--bgoonz-blog.netlify.app/)
+https://62b5863dd06870000889c5cf--bgoonz-blog.netlify.app/
+
