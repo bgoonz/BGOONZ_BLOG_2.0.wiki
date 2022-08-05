@@ -44,3 +44,7 @@ https://6272b75c7b3c4c0009cacd01--bgoonz-blog.netlify.app/
 - [FINALLY FIXED](https://62b5863dd06870000889c5cf--bgoonz-blog.netlify.app/)
 https://62b5863dd06870000889c5cf--bgoonz-blog.netlify.app/
 
+
+
+- [Good deploy early Aug](https://github.com/bgoonz/BGOONZ_BLOG_2.0/commit/a6bb13adf39305b7292a88bb1b37bb4bb2e5e76c)
+
